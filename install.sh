@@ -9,11 +9,18 @@ if ! command -v kpackagetool6 >/dev/null 2>&1; then
     exit 1
 fi
 
-if kpackagetool6 -t Plasma/Applet -u package 2>/dev/null; then
-    echo "Upgraded."
+id=$(sed -n 's/.*"Id": *"\([^"]*\)".*/\1/p' package/metadata.json)
+if [ -z "$id" ]; then
+    echo "Error: couldn't read KPlugin.Id from package/metadata.json" >&2
+    exit 1
+fi
+
+if kpackagetool6 -t Plasma/Applet --list 2>/dev/null | grep -qx "$id"; then
+    kpackagetool6 -t Plasma/Applet --upgrade package
+    echo "Upgraded $id."
 else
-    kpackagetool6 -t Plasma/Applet -i package
-    echo "Installed."
+    kpackagetool6 -t Plasma/Applet --install package
+    echo "Installed $id. Add it from Add Widgets."
 fi
 
 echo "Restart Plasma to load the new version: systemctl --user restart plasma-plasmashell"
