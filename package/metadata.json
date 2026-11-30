@@ -14,9 +14,9 @@
         "EnabledByDefault": true,
         "Icon": "/icons/logo.png",
         "Id": "io.github.natetronn.audiodeviceswitcher",
-        "License": "GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL",
+        "License": "GPL-2.0",
         "Name": "Audio Device Switcher",
-        "Version": "1.1.1",
+        "Version": "1.1.2",
         "Website": "https://github.com/Natetronn/plasma-audio-device-switcher"
     },
     "KPackageStructure": "Plasma/Applet",
