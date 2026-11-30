@@ -12,7 +12,7 @@ set(CMAKE_MODULE_PATH ${ECM_MODULE_PATH})
 
 
 find_package(KF6 ${KF6_MIN_VERSION} REQUIRED COMPONENTS)
-find_package(Plasma ${KF5_MIN_VERSION} REQUIRED)
+find_package(Plasma ${KF6_MIN_VERSION} REQUIRED)
 
 add_subdirectory(package)
 

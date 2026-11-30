@@ -64,10 +64,6 @@ PlasmoidItem {
         flow: useVerticalLayout == true ? GridLayout.TopToBottom : GridLayout.LeftToRight
         anchors.fill: parent
 
-        QtControls.ButtonGroup {
-            id: buttonGroup
-        }
-
         Repeater {
             model: SinkModel {
             }
@@ -80,22 +76,20 @@ PlasmoidItem {
                 text: showIconsOnly ? "" : currentDescription
                 icon.name: showIconsOnly ? iconNameFromPort(currentPort, IconName) : ""
 
-                checkable: true
-                // exclusiveGroup: buttonGroup
+                // Not checkable: the checked state only follows the default sink,
+                // so clicking the already-active device doesn't uncheck it.
+                checked: sink.default
+
                 QtControls.ToolTip.text: currentDescription
+                QtControls.ToolTip.visible: hovered
+                QtControls.ToolTip.delay: Kirigami.Units.toolTipDelay
 
                 Layout.fillWidth: true
-                Layout.preferredWidth: showIconsOnly ? -1 : Kirigami.Units.GridUnit * 10
+                Layout.preferredWidth: showIconsOnly ? -1 : Kirigami.Units.gridUnit * 10
 
                 readonly property var sink: model.PulseObject
                 readonly property var currentPort: model.Ports[ActivePortIndex]
                 readonly property string currentDescription: currentPort ? currentPort.description : model.Description
-
-                Binding {
-                    target: tab
-                    property: "checked"
-                    value: sink.default
-                }
 
                 onClicked: {
                     sink.default = true
