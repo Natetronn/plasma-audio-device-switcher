@@ -14,7 +14,7 @@ body:
     attributes:
       label: Widget version
       description: Right-click the widget → Configure → About.
-      placeholder: "1.1.2"
+      placeholder: "1.x.x"
     validations:
       required: true
   - type: input
