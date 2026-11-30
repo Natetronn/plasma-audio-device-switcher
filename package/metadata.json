@@ -11,13 +11,13 @@
             }
         ],
         "Category": "Multimedia",
-        "Description": "Simple widget to change the default audio output device/sink",
+        "Description": "Switch the default audio output device from the panel or desktop",
         "EnabledByDefault": true,
-        "Icon": "org.kde.plasma.volume",
-        "Id": "org.kde.plasma.audiodeviceswitcher",
-        "License": "GPL",
+        "Icon": "audio-card",
+        "Id": "io.github.natetronn.audiodeviceswitcher",
+        "License": "GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL",
         "Name": "Audio Device Switcher",
-        "Version": "0.4.0",
+        "Version": "1.0.0",
         "Website": "https://github.com/Natetronn/plasma-audio-device-switcher"
     },
     "KPackageStructure": "Plasma/Applet",

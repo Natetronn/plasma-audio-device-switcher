@@ -1,5 +1,68 @@
-# plasma-audio-device-switcher
+# Audio Device Switcher
 
-Simple widget to change the default audio output device/sink.
+A KDE Plasma 6 widget for switching the default audio output device with one click, from the panel or the desktop.
 
-Requires Plasma 6
+## Features
+
+- **Display modes**
+  - Icons and text: a button per output device
+  - Icons only: compact buttons; hover for the device name
+  - Text only: buttons with the device name
+  - Single icon with popup menu: one panel icon that shows the current device and opens a list of all outputs when clicked
+- **Icon size**: automatic, small, medium or large
+- **Icon style**: colour, monochrome (follows the panel's text colour) or grayscale
+- Optional vertical layout for the button modes
+
+Device icons follow the type of the active port (speakers, headphones, HDMI and so on).
+
+## Requirements
+
+- Plasma 6
+- PipeWire or PulseAudio, with Plasma's audio volume support (`plasma-pa`) installed (it is on almost every Plasma desktop)
+
+## Install
+
+### From a `.plasmoid` file
+
+Right-click the panel or desktop → **Add Widgets…** → **Get New Widgets** → **Install Widget From Local File…**, then pick the `.plasmoid` file.
+
+### From source
+
+```sh
+git clone https://github.com/Natetronn/plasma-audio-device-switcher.git
+cd plasma-audio-device-switcher
+./install.sh
+systemctl --user restart plasma-plasmashell
+```
+
+`install.sh` installs the widget for your user (or upgrades it if it is already installed) with `kpackagetool6`. Then add **Audio Device Switcher** from **Add Widgets…**.
+
+To install system-wide instead, for example when packaging:
+
+```sh
+cmake -B build -S . -DCMAKE_INSTALL_PREFIX=/usr
+cmake --build build
+sudo cmake --install build
+```
+
+### Uninstall
+
+```sh
+kpackagetool6 -t Plasma/Applet -r io.github.natetronn.audiodeviceswitcher
+```
+
+## Building a release
+
+```sh
+./pack.sh
+```
+
+This creates `audio-device-switcher-v<version>.plasmoid` from `package/`, using the version in `package/metadata.json`. It needs `jq` and `zip`.
+
+## Credits
+
+Originally created by [Andreas Krutzler](https://github.com/akrutzler/plasma-audio-device-switcher) for Plasma 5, with a vertical layout option by Peter Jacobs. Ported to Plasma 6 and maintained by Nathan Doyle.
+
+## License
+
+GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL (the usual KDE licence: GPL version 2 or 3, or a later version accepted by KDE e.V.). See [`LICENSES/`](LICENSES/).

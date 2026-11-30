@@ -1,21 +1,8 @@
 /*
-    Copyright 2017 Andreas Krutzler <andreas.krutzler@gmx.net>
+    SPDX-FileCopyrightText: 2017 Andreas Krutzler <andreas.krutzler@gmx.net>
+    SPDX-FileCopyrightText: 2024-2026 Nathan Doyle
 
-    This program is free software; you can redistribute it and/or
-    modify it under the terms of the GNU General Public License as
-    published by the Free Software Foundation; either version 2 of
-    the License or (at your option) version 3 or any later version
-    accepted by the membership of KDE e.V. (or its successor approved
-    by the membership of KDE e.V.), which shall act as a proxy
-    defined in Section 14 of version 3 of the license.
-
-    This program is distributed in the hope that it will be useful,
-    but WITHOUT ANY WARRANTY; without even the implied warranty of
-    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-    GNU General Public License for more details.
-
-    You should have received a copy of the GNU General Public License
-    along with this program.  If not, see <http://www.gnu.org/licenses/>.
+    SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
 */
 
 import QtQuick
@@ -41,20 +28,16 @@ PlasmoidItem {
     readonly property int modeTextOnly: 2
     readonly property int modePopup: 3
 
-    // -1 means "not set yet": derive it from the old showIconsOnly option
-    // so existing setups keep their look after upgrading.
-    readonly property int displayMode: plasmoid.configuration.displayMode >= 0
-        ? plasmoid.configuration.displayMode
-        : (plasmoid.configuration.showIconsOnly ? modeIconsOnly : modeTextOnly)
+    readonly property int displayMode: Plasmoid.configuration.displayMode
     readonly property bool popupMode: displayMode === modePopup
     readonly property bool showIcons: displayMode === modeIconsAndText || displayMode === modeIconsOnly
     readonly property bool showText: displayMode === modeIconsAndText || displayMode === modeTextOnly
-    property bool useVerticalLayout: plasmoid.configuration.useVerticalLayout
+    readonly property bool useVerticalLayout: Plasmoid.configuration.useVerticalLayout
 
     // Icon size and style, see config/main.xml. Apply to every mode that
     // shows icons; size doesn't affect the rows inside the popup.
-    readonly property int iconSizeSetting: plasmoid.configuration.iconSize
-    readonly property int iconStyle: plasmoid.configuration.iconStyle
+    readonly property int iconSizeSetting: Plasmoid.configuration.iconSize
+    readonly property int iconStyle: Plasmoid.configuration.iconStyle
 
     // Icon size inside buttons; "Automatic" keeps Plasma's usual button icon size
     readonly property int buttonIconSize: {
@@ -67,7 +50,8 @@ PlasmoidItem {
 
     readonly property QtObject sinkModel: SinkModel {}
 
-    // A device icon drawn in the configured style (colour, monochrome or grayscale).
+    // A device icon drawn in the configured style
+    // (iconStyle: 0 = colour, 1 = monochrome, 2 = grayscale).
     component DeviceIcon: Kirigami.Icon {
         property string iconName
         property int iconStyle
@@ -98,22 +82,31 @@ PlasmoidItem {
     toolTipMainText: i18n("Audio Output")
     toolTipSubText: defaultDescription
 
-    // from plasma-volume-control applet
+    // Icon for a device, picked from the type of its active port. Types
+    // without a fitting icon (USB, Bluetooth, line out, ...) use the icon
+    // PipeWire/PulseAudio reports for the device itself.
     function iconNameFromPort(port, fallback) {
-        if (port) {
-            if (port.name.indexOf("speaker") !== -1) {
-                return "audio-speakers-symbolic";
-            } else if (port.name.indexOf("headphones") !== -1) {
-                return "audio-headphones";
-            } else if (port.name.indexOf("hdmi") !== -1) {
-                return "video-television";
-            } else if (port.name.indexOf("mic") !== -1) {
-                return "audio-input-microphone";
-            } else if (port.name.indexOf("phone") !== -1) {
-                return "phone";
-            }
+        if (!port) {
+            return fallback;
         }
-        return fallback;
+        switch (port.type) {
+        case Port.Speaker:
+            return "audio-speakers-symbolic";
+        case Port.Headphones:
+        case Port.Headset:
+            return "audio-headphones";
+        case Port.HDMI:
+        case Port.TV:
+        case Port.Video:
+            return "video-television";
+        case Port.Handset:
+        case Port.Earpiece:
+        case Port.Handsfree:
+        case Port.Phone:
+            return "phone";
+        default:
+            return fallback;
+        }
     }
 
     // Panel icon for popup mode; shows the icon of the current output device.

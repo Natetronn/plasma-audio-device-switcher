@@ -1,3 +1,3 @@
 #! /usr/bin/env bash
-$XGETTEXT `find . -name \*.js -o -name \*.qml` -o $podir/plasma_applet_org.kde.plasma.audiodeviceswitcher.pot
+$XGETTEXT `find . -name \*.js -o -name \*.qml` -o $podir/plasma_applet_io.github.natetronn.audiodeviceswitcher.pot
 rm -f rc.cpp
