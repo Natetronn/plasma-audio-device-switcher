@@ -18,7 +18,8 @@ KCM.SimpleKCM {
     readonly property int modePopup: 3
 
     property alias cfg_displayMode: displayMode.currentIndex
-    property alias cfg_useVerticalLayout: useVerticalLayout.checked
+    property alias cfg_layout: layoutCombo.currentIndex
+    property alias cfg_hideUnavailable: hideUnavailable.checked
     property alias cfg_wheelSwitchesDevice: wheelSwitchesDevice.checked
     property alias cfg_iconSize: iconSize.currentIndex
     property alias cfg_iconStyle: iconStyle.currentIndex
@@ -34,10 +35,19 @@ KCM.SimpleKCM {
                 i18n("Single icon with popup menu"),
             ]
         }
-        CheckBox {
-            id: useVerticalLayout
-            text: i18n("Use vertical layout")
+        ComboBox {
+            id: layoutCombo
+            Kirigami.FormData.label: i18n("Layout:")
             enabled: displayMode.currentIndex !== page.modePopup
+            model: [
+                i18n("Automatic (follow the panel)"),
+                i18n("Horizontal"),
+                i18n("Vertical"),
+            ]
+        }
+        CheckBox {
+            id: hideUnavailable
+            text: i18n("Hide outputs with nothing connected")
         }
         CheckBox {
             id: wheelSwitchesDevice

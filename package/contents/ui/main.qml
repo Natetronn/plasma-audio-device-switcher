@@ -32,7 +32,21 @@ PlasmoidItem {
     readonly property bool popupMode: displayMode === modePopup
     readonly property bool showIcons: displayMode === modeIconsAndText || displayMode === modeIconsOnly
     readonly property bool showText: displayMode === modeIconsAndText || displayMode === modeTextOnly
-    readonly property bool useVerticalLayout: Plasmoid.configuration.useVerticalLayout
+    // Layout of the button modes: 0 = automatic (a column on vertical panels,
+    // a row on horizontal panels and the desktop), 1 = horizontal, 2 = vertical
+    readonly property int layoutSetting: Plasmoid.configuration.layout
+    readonly property bool verticalLayout: layoutSetting === 2
+        || (layoutSetting === 0 && Plasmoid.formFactor === PlasmaCore.Types.Vertical)
+
+    // Outputs whose active port reports nothing connected (e.g. the three
+    // HDMI/DisplayPort outputs Intel laptops always have) are hidden unless
+    // they're the current output; scrolling always skips them.
+    readonly property bool hideUnavailable: Plasmoid.configuration.hideUnavailable
+    // PulseAudioQt::Profile::Unavailable (the enum lives on Profile, which QML can't name)
+    readonly property int portUnavailable: 2
+    function isConnected(port) {
+        return !port || port.availability !== portUnavailable;
+    }
     readonly property bool wheelSwitchesDevice: Plasmoid.configuration.wheelSwitchesDevice
 
     // Icon size and style, see config/main.xml. Apply to every mode that
@@ -58,8 +72,9 @@ PlasmoidItem {
         model: main.sinkModel
         delegate: QtObject {
             readonly property var sink: model.PulseObject
-            // Same rule as the buttons' "enabled"
-            readonly property bool usable: model.Ports[model.ActivePortIndex] !== null
+            readonly property var port: model.Ports[model.ActivePortIndex]
+            // Same rule as the buttons' "enabled", plus: something is connected
+            readonly property bool usable: port !== null && main.isConnected(port)
         }
     }
 
@@ -224,6 +239,10 @@ PlasmoidItem {
         Layout.minimumHeight: content.implicitHeight
         Layout.preferredWidth: main.popupMode ? Math.max(content.implicitWidth, Kirigami.Units.gridUnit * 14) : content.implicitWidth
         Layout.preferredHeight: content.implicitHeight
+        // In the popup, never be taller than the list: Plasma remembers the
+        // popup's last size, which would otherwise leave empty space when
+        // fewer outputs are shown (e.g. after unplugged ones are hidden).
+        Layout.maximumHeight: main.popupMode ? content.implicitHeight : Number.POSITIVE_INFINITY
 
         // Scroll over the buttons to switch devices (not inside the popup,
         // where the panel icon already handles it)
@@ -245,7 +264,7 @@ PlasmoidItem {
         id: buttonGrid
 
         GridLayout {
-            flow: main.useVerticalLayout ? GridLayout.TopToBottom : GridLayout.LeftToRight
+            flow: main.verticalLayout ? GridLayout.TopToBottom : GridLayout.LeftToRight
 
             Repeater {
                 model: main.sinkModel
@@ -254,6 +273,7 @@ PlasmoidItem {
                     id: button
 
                     enabled: currentPort !== null
+                    visible: !main.hideUnavailable || sink.default || main.isConnected(currentPort)
 
                     // Kept for accessibility; the visible label is drawn by contentItem
                     text: currentDescription
@@ -324,6 +344,7 @@ PlasmoidItem {
                     Layout.fillWidth: true
 
                     enabled: currentPort !== null
+                    visible: !main.hideUnavailable || sink.default || main.isConnected(currentPort)
 
                     text: currentDescription
                     highlighted: sink.default

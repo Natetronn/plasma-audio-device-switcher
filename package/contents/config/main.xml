@@ -9,8 +9,13 @@
     <entry name="displayMode" type="Int">
       <default>0</default>
     </entry>
-    <entry name="useVerticalLayout" type="Bool">
-      <default>false</default>
+    <!-- Button modes: 0 = automatic (follow the panel), 1 = horizontal, 2 = vertical -->
+    <entry name="layout" type="Int">
+      <default>0</default>
+    </entry>
+    <!-- Hide outputs with nothing connected (unless current) -->
+    <entry name="hideUnavailable" type="Bool">
+      <default>true</default>
     </entry>
     <!-- Scroll over the widget to switch to the next/previous device -->
     <entry name="wheelSwitchesDevice" type="Bool">
