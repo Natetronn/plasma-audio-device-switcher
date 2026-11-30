@@ -5,11 +5,25 @@
   <kcfgfile name="" />
 
   <group name="General">
+    <!-- 0 = icons and text, 1 = icons only, 2 = text only, 3 = single icon with popup.
+         -1 = not set: falls back to the legacy showIconsOnly option. -->
+    <entry name="displayMode" type="Int">
+      <default>-1</default>
+    </entry>
+    <!-- Legacy, superseded by displayMode; read only to migrate old setups. -->
     <entry name="showIconsOnly" type="Bool">
       <default>false</default>
     </entry>
     <entry name="useVerticalLayout" type="Bool">
       <default>false</default>
+    </entry>
+    <!-- 0 = automatic (fills the panel in popup mode), 1 = small, 2 = medium, 3 = large -->
+    <entry name="iconSize" type="Int">
+      <default>0</default>
+    </entry>
+    <!-- 0 = colour, 1 = monochrome (symbolic, tinted), 2 = grayscale -->
+    <entry name="iconStyle" type="Int">
+      <default>0</default>
     </entry>
   </group>
 

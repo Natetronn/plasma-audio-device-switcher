@@ -26,18 +26,63 @@ import org.kde.kirigami as Kirigami
 
 Item {
     id: page
-    property alias cfg_showIconsOnly: showIconsOnly.checked
+
+    property int cfg_displayMode
+    property bool cfg_showIconsOnly
     property alias cfg_useVerticalLayout: useVerticalLayout.checked
+    property alias cfg_iconSize: iconSize.currentIndex
+    property alias cfg_iconStyle: iconStyle.currentIndex
+
+    readonly property bool popupMode: displayMode.currentIndex === 3
+    readonly property bool textOnly: displayMode.currentIndex === 2
 
     Kirigami.FormLayout {
-        Layout.fillWidth: true
-        CheckBox {
-            id: showIconsOnly
-            text: i18n("Show icons only")
+        anchors.left: parent.left
+        anchors.right: parent.right
+
+        ComboBox {
+            id: displayMode
+            Kirigami.FormData.label: i18n("Display:")
+            model: [
+                i18n("Icons and text"),
+                i18n("Icons only"),
+                i18n("Text only"),
+                i18n("Single icon with popup menu"),
+            ]
+            // -1 = not set yet; mirror how main.qml migrates the old option
+            currentIndex: page.cfg_displayMode >= 0 ? page.cfg_displayMode : (page.cfg_showIconsOnly ? 1 : 2)
+            onActivated: index => page.cfg_displayMode = index
         }
         CheckBox {
             id: useVerticalLayout
             text: i18n("Use vertical layout")
+            enabled: !page.popupMode
+        }
+
+        Item {
+            Kirigami.FormData.isSection: true
+        }
+
+        ComboBox {
+            id: iconSize
+            Kirigami.FormData.label: i18n("Icon size:")
+            enabled: !page.textOnly
+            model: [
+                i18n("Automatic"),
+                i18n("Small"),
+                i18n("Medium"),
+                i18n("Large"),
+            ]
+        }
+        ComboBox {
+            id: iconStyle
+            Kirigami.FormData.label: i18n("Icon style:")
+            enabled: !page.textOnly
+            model: [
+                i18n("Colour"),
+                i18n("Monochrome"),
+                i18n("Grayscale"),
+            ]
         }
     }
 }
