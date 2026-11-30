@@ -1,0 +1,60 @@
+name: Bug report
+description: Something in the widget doesn't work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: widget-version
+    attributes:
+      label: Widget version
+      description: Right-click the widget → Configure → About.
+      placeholder: "1.1.2"
+    validations:
+      required: true
+  - type: input
+    id: plasma-version
+    attributes:
+      label: Plasma version
+      description: "Run: plasmashell --version"
+      placeholder: "6.8.3"
+    validations:
+      required: true
+  - type: dropdown
+    id: audio-server
+    attributes:
+      label: Audio server
+      options:
+        - PipeWire
+        - PulseAudio
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: display-mode
+    attributes:
+      label: Display mode
+      options:
+        - Icons and text
+        - Icons only
+        - Text only
+        - Single icon with popup menu
+    validations:
+      required: true
+  - type: textarea
+    id: devices
+    attributes:
+      label: Output devices
+      description: "Run: pactl list short sinks"
+      render: text
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log output
+      description: "Run: journalctl --user -u plasma-plasmashell --since today | grep -i audiodeviceswitcher"
+      render: text
