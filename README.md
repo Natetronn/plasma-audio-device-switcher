@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.svg" width="128" alt="Audio Device Switcher logo"></p>
+
 # Audio Device Switcher
 
 A KDE Plasma 6 widget for switching the default audio output device with one click, from the panel or the desktop.
@@ -22,6 +24,10 @@ Device icons follow the type of the active port (speakers, headphones, HDMI and 
 - PipeWire or PulseAudio, with Plasma's audio volume support (`plasma-pa`) installed (it is on almost every Plasma desktop)
 
 ## Install
+
+### From the KDE Store
+
+Right-click the panel or desktop → **Add Widgets…** → **Get New Widgets** → **Download New Plasma Widgets**, then search for **Audio Device Switcher**. It's also on the web at [store.kde.org/p/2383155](https://store.kde.org/p/2383155/).
 
 ### From a `.plasmoid` file
 
