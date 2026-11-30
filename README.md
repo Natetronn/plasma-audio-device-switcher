@@ -11,6 +11,7 @@ A KDE Plasma 6 widget for switching the default audio output device with one cli
   - Single icon with popup menu: one panel icon that shows the current device and opens a list of all outputs when clicked
 - **Icon size**: automatic, small, medium or large
 - **Icon style**: colour, monochrome (follows the panel's text colour) or grayscale
+- Scroll over the widget to switch to the next or previous device (can be turned off)
 - Optional vertical layout for the button modes
 
 Device icons follow the type of the active port (speakers, headphones, HDMI and so on).

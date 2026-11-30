@@ -33,6 +33,7 @@ PlasmoidItem {
     readonly property bool showIcons: displayMode === modeIconsAndText || displayMode === modeIconsOnly
     readonly property bool showText: displayMode === modeIconsAndText || displayMode === modeTextOnly
     readonly property bool useVerticalLayout: Plasmoid.configuration.useVerticalLayout
+    readonly property bool wheelSwitchesDevice: Plasmoid.configuration.wheelSwitchesDevice
 
     // Icon size and style, see config/main.xml. Apply to every mode that
     // shows icons; size doesn't affect the rows inside the popup.
@@ -49,6 +50,60 @@ PlasmoidItem {
     }
 
     readonly property QtObject sinkModel: SinkModel {}
+
+    // One entry per output device, independent of which view is shown, so the
+    // mouse wheel can switch devices even while the popup is closed.
+    Instantiator {
+        id: sinkList
+        model: main.sinkModel
+        delegate: QtObject {
+            readonly property var sink: model.PulseObject
+            // Same rule as the buttons' "enabled"
+            readonly property bool usable: model.Ports[model.ActivePortIndex] !== null
+        }
+    }
+
+    // Make the next (step = 1) or previous (step = -1) usable device the
+    // default, wrapping around at the ends.
+    function switchDevice(step) {
+        const count = sinkList.count;
+        let current = -1;
+        for (let i = 0; i < count; ++i) {
+            const entry = sinkList.objectAt(i);
+            if (entry && entry.sink && entry.sink.default) {
+                current = i;
+                break;
+            }
+        }
+        for (let k = 1; k < count + (current < 0 ? 1 : 0); ++k) {
+            const i = (((current + step * k) % count) + count) % count;
+            const entry = sinkList.objectAt(i);
+            if (entry && entry.sink && entry.usable) {
+                entry.sink.default = true;
+                return;
+            }
+        }
+    }
+
+    // Wheel handling shared by the panel icon and the buttons. Deltas are
+    // added up so a touchpad swipe (many small steps) switches one device per
+    // notch (120 units) instead of racing through all of them.
+    property int wheelDelta: 0
+    function handleWheel(wheel) {
+        let delta = wheel.angleDelta.y !== 0 ? wheel.angleDelta.y : wheel.angleDelta.x;
+        if (wheel.inverted) {
+            delta = -delta;
+        }
+        wheelDelta += delta;
+        while (wheelDelta >= 120) {
+            wheelDelta -= 120;
+            switchDevice(-1);   // scroll up: previous device
+        }
+        while (wheelDelta <= -120) {
+            wheelDelta += 120;
+            switchDevice(1);    // scroll down: next device
+        }
+    }
 
     // A device icon drawn in the configured style
     // (iconStyle: 0 = colour, 1 = monochrome, 2 = grayscale).
@@ -146,6 +201,13 @@ PlasmoidItem {
         acceptedButtons: Qt.LeftButton
         onPressed: wasExpanded = main.expanded
         onClicked: main.expanded = !wasExpanded
+        onWheel: wheel => {
+            if (main.wheelSwitchesDevice) {
+                main.handleWheel(wheel);
+            } else {
+                wheel.accepted = false;
+            }
+        }
 
         DeviceIcon {
             anchors.centerIn: parent
@@ -162,6 +224,14 @@ PlasmoidItem {
         Layout.minimumHeight: content.implicitHeight
         Layout.preferredWidth: main.popupMode ? Math.max(content.implicitWidth, Kirigami.Units.gridUnit * 14) : content.implicitWidth
         Layout.preferredHeight: content.implicitHeight
+
+        // Scroll over the buttons to switch devices (not inside the popup,
+        // where the panel icon already handles it)
+        WheelHandler {
+            enabled: main.wheelSwitchesDevice && !main.popupMode
+            acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+            onWheel: event => main.handleWheel(event)
+        }
 
         Loader {
             id: content

@@ -19,6 +19,7 @@ KCM.SimpleKCM {
 
     property alias cfg_displayMode: displayMode.currentIndex
     property alias cfg_useVerticalLayout: useVerticalLayout.checked
+    property alias cfg_wheelSwitchesDevice: wheelSwitchesDevice.checked
     property alias cfg_iconSize: iconSize.currentIndex
     property alias cfg_iconStyle: iconStyle.currentIndex
 
@@ -37,6 +38,10 @@ KCM.SimpleKCM {
             id: useVerticalLayout
             text: i18n("Use vertical layout")
             enabled: displayMode.currentIndex !== page.modePopup
+        }
+        CheckBox {
+            id: wheelSwitchesDevice
+            text: i18n("Switch devices with mouse wheel")
         }
 
         Item {
