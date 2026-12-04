@@ -37,7 +37,7 @@ Right-click the panel or desktop → **Add Widgets…** → **Get New Widgets** 
 ### From source
 
 ```sh
-git clone https://github.com/Natetronn/plasma-audio-device-switcher.git
+git clone https://github.com/natetronn/plasma-audio-device-switcher.git
 cd plasma-audio-device-switcher
 ./install.sh
 systemctl --user restart plasma-plasmashell
