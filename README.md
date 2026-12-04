@@ -67,6 +67,10 @@ kpackagetool6 -t Plasma/Applet -r io.github.natetronn.audiodeviceswitcher
 
 This creates `audio-device-switcher-v<version>.plasmoid` from `package/`, using the version in `package/metadata.json`. It needs `jq` and `zip`.
 
+## Support
+
+The widget is free. If you find it useful and want to say thanks, you can [buy me a coffee on Ko-fi](https://ko-fi.com/natetronn). It's entirely optional.
+
 ## Credits
 
 Originally created by [Andreas Krutzler](https://github.com/akrutzler/plasma-audio-device-switcher) for Plasma 5, with a vertical layout option by Peter Jacobs. Ported to Plasma 6 and maintained by Nathan Doyle.
