@@ -16,7 +16,7 @@
         "Id": "io.github.natetronn.audiodeviceswitcher",
         "License": "GPL-2.0",
         "Name": "Audio Device Switcher",
-        "Version": "1.1.3",
+        "Version": "1.1.4",
         "BugReportUrl": "https://github.com/natetronn/plasma-audio-device-switcher/issues",
         "Website": "https://github.com/natetronn/plasma-audio-device-switcher"
     },

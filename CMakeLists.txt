@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(plasma-audio-device-switcher VERSION 1.1.3)
+project(plasma-audio-device-switcher VERSION 1.1.4)
 
 set(KF6_MIN_VERSION "6.0.0")
 
